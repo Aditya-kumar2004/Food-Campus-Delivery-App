@@ -28,7 +28,7 @@ class UserSerializer(serializers.ModelSerializer):
     def get_agent_profile_id(self, obj):
         """Return the DeliveryAgent PK if this user has an agent profile, else None."""
         try:
-            return obj.deliveryagent.id
+            return obj.agent_profile.id
         except Exception:
             return None
 

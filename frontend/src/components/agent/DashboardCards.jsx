@@ -36,23 +36,25 @@ export function StatusToggle({ status, onToggle, isPending }) {
 }
 
 export function EarningsCard({ earnings, deliveriesCount }) {
+    const amount = parseFloat(earnings) || 0
     return (
         <div className="glass-card p-6 border border-border bg-gradient-to-br from-bg-surface to-primary/10">
             <h3 className="text-sm text-text-secondary font-bold uppercase tracking-wider mb-2">Today's Earnings</h3>
             <div className="flex items-end justify-between">
-                <div className="text-4xl font-display font-bold text-primary">₹{earnings.toFixed(2)}</div>
+                <div className="text-4xl font-display font-bold text-primary">₹{amount.toFixed(2)}</div>
                 <div className="text-right">
                     <div className="text-lg font-bold">{deliveriesCount}</div>
                     <div className="text-xs text-text-muted">Deliveries</div>
                 </div>
             </div>
             <div className="mt-4 h-2 bg-bg-base/50 rounded-full overflow-hidden border border-border">
-                <div className="h-full bg-primary" style={{ width: `${Math.min(100, (earnings / 1000) * 100)}%` }} />
+                <div className="h-full bg-primary" style={{ width: `${Math.min(100, (amount / 1000) * 100)}%` }} />
             </div>
             <p className="text-xs text-text-secondary mt-2">Daily Goal: ₹1000</p>
         </div>
     )
 }
+
 
 import { Package, MapPin, Navigation } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -67,9 +69,9 @@ export function ActiveDeliveryCard({ delivery }) {
             <div className="p-5 border-b border-border bg-primary/5">
                 <div className="flex justify-between items-center mb-2">
                     <span className="px-2 py-1 bg-primary text-white text-xs font-bold uppercase tracking-wider rounded">Current Mission</span>
-                    <span className="text-xs font-mono text-text-secondary">#{delivery.order?.id}</span>
+                    <span className="text-xs font-mono text-text-secondary">#{delivery.order?.id || delivery.id}</span>
                 </div>
-                <h3 className="font-display font-bold text-lg">{delivery.shop?.name || 'Shop Location'} → {delivery.order?.delivery_address}</h3>
+                <h3 className="font-display font-bold text-lg">{delivery.shop_name || delivery.order?.shop_name || 'Food Campus'} → {delivery.order?.delivery_address || delivery.delivery_address}</h3>
             </div>
 
             <div className="p-5 flex gap-4">

@@ -47,6 +47,15 @@ const useAuthStore = create(
                     // Clear cart strictly on cross-login to guarantee scoping
                     useCartStore.getState().clearCart()
 
+                    // 🟢 Auto-set delivery agent to 'available' on login
+                    if (user.role === 'DELIVERY_AGENT') {
+                        try {
+                            await api.patch('/delivery/agents/me/update-status/', { status: 'available' })
+                        } catch (_) {
+                            // Non-blocking — dashboard will show the real status
+                        }
+                    }
+
                     toast.success(`Welcome back, ${user.first_name || user.email}! 👋`)
                     return { success: true, user }
                 } catch (err) {
@@ -78,7 +87,16 @@ const useAuthStore = create(
              * POST /api/users/logout/
              */
             logout: async () => {
+                const currentUser = get().user
                 try {
+                    // 🔴 Auto-set delivery agent to 'offline' before logout
+                    if (currentUser?.role === 'DELIVERY_AGENT') {
+                        try {
+                            await api.patch('/delivery/agents/me/update-status/', { status: 'offline' })
+                        } catch (_) {
+                            // Non-blocking
+                        }
+                    }
                     await api.post('/users/logout/')
                 } catch (_) {
                     // Even if the server call fails, clear local state
